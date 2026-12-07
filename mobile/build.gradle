@@ -1,7 +1,10 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
-    compileSdkVersion 32
+    namespace = 'com.yannik.anki'
+    compileSdk = 36
     //
 //    defaultConfig {
 //        applicationId "com.yannik.ankidroid_wear"
@@ -12,17 +15,22 @@ android {
 //    }
     buildTypes {
         release {
-            minifyEnabled false
-            multiDexEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled = false
+            multiDexEnabled = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
-    lintOptions {
-        disable 'MissingTranslation'
-        abortOnError false
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        disable += 'MissingTranslation'
+        abortOnError = false
         // If true, only report errors.
-        ignoreWarnings true
+        ignoreWarnings = true
     }
 
     def versionPropsFile = file('version.properties')
@@ -50,41 +58,30 @@ android {
         versionProps.store(versionPropsFile.newWriter(), null)
 
         defaultConfig {
-            versionCode version_Code
-            versionName "${versionMajor}.${versionMinor}.alpha${versionBuild}"
-            applicationId "com.yannik.wear.anki"
-            minSdkVersion 25
-            targetSdkVersion 32
+            versionCode = version_Code
+            versionName = "${versionMajor}.${versionMinor}.alpha${versionBuild}"
+            applicationId = "com.yannik.wear.anki"
+            minSdk = 25
+            targetSdk = 32
         }
     } else {
         throw new FileNotFoundException("Could not read version.properties!")
     }
-
-
-    applicationVariants.all { variant ->
-        variant.outputs.all {
-            def flavor = variant.name
-            def versionName = variant.versionName
-            outputFileName = "prefix_${flavor}_${versionName}.apk"
-        }
-    }
-}
-repositories {
-    maven { url "https://jitpack.io" }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     wearApp project(':wear')
     implementation project (':sharedvalues')
-    implementation 'com.android.support:appcompat-v7:32.0.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
     // Using a subset of play services, as suggested by google/Lint
     implementation 'com.google.android.gms:play-services-wearable:17.1.0'
-    implementation 'com.android.support:support-v4:32.0.0'
+    implementation 'androidx.documentfile:documentfile:1.1.0'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
     implementation 'com.jakewharton.timber:timber:2.5.1'
     // API which can be used to add and query notes,cards,decks, and models to AnkiDroid
     // See https://github.com/ankidroid/Anki-Android/wiki/AnkiDroid-API
-    // Available on Jcenter
+    // Available on JitPack
     implementation 'com.github.ankidroid:Anki-Android:api-v1.1.0'
-    implementation 'com.android.support:multidex:1.0.3'
+    implementation 'androidx.multidex:multidex:2.0.1'
 }

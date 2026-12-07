@@ -1,1 +1,24 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // The AnkiDroid API library (FlashCardsContract) is only published there.
+        maven {
+            url 'https://jitpack.io'
+            content {
+                includeGroup 'com.github.ankidroid'
+            }
+        }
+    }
+}
+
 include ':mobile', ':wear', ':sharedvalues'
