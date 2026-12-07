@@ -87,4 +87,6 @@ dependencies {
     // Available on Jcenter
     implementation 'com.github.ankidroid:Anki-Android:api-v1.1.0'
     implementation 'com.android.support:multidex:1.0.3'
+
+    testImplementation 'junit:junit:4.13.2'
 }

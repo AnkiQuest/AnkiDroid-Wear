@@ -16,6 +16,9 @@
     <string name="wearservice_permissionnotgranted_toast">Permission to read Ankidroid cards was not granted.
         Please open AnkiWear settings.</string>
     <string name="menu_send">Send</string>
+    <string name="wearservice_ankidroid_missing_toast">AnkiDroid is not installed.</string>
+    <string name="wearservice_ankidroid_unverified_toast">AnkiDroid could not be verified. Please
+        install it from Google Play, F-Droid or AnkiDroid's GitHub releases.</string>
 
     <string name="pref_review_category__title">Review</string>
     <string name="pref_play_sounds__title">Sounds</string>

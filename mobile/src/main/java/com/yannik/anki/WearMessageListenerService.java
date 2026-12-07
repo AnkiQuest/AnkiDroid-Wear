@@ -63,6 +63,7 @@ import static com.yannik.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK
 public class WearMessageListenerService extends WearableListenerService {
 
     private static final String TAG = "WearMessageListener";
+    private static final String ANKIDROID_PACKAGE = "com.ichi2.anki";
     public static final String[] SIMPLE_CARD_PROJECTION = {
             FlashCardsContract.Card.ANSWER_PURE,
             FlashCardsContract.Card.QUESTION_SIMPLE};
@@ -150,6 +151,10 @@ public class WearMessageListenerService extends WearableListenerService {
             long deckId = Long.parseLong(new String(messageEvent.getData()));
             Log.v(TAG, "Message received on phone is: " + deckId);
 
+            if (!ankiDroidTrusted()) {
+                return;
+            }
+
             ContentResolver cr = getContentResolver();
 
             Uri selectDeckUri = FlashCardsContract.Deck.CONTENT_SELECTED_URI;
@@ -193,6 +198,9 @@ public class WearMessageListenerService extends WearableListenerService {
             queryForDeckNames();
 
         } else if (messageEvent.getPath().equals(CommonIdentifiers.W2P_RESPOND_CARD_EASE)) {
+            if (!ankiDroidTrusted()) {
+                return;
+            }
 
             JSONObject json;
             try {
@@ -341,6 +349,10 @@ public class WearMessageListenerService extends WearableListenerService {
             deckArguments[1] = "" + deckID;
         }
 
+        if (!ankiDroidTrusted()) {
+            return;
+        }
+
         // This call requires com.ichi2.anki.permission.READ_WRITE_DATABASE to be granted by user as it is
         // marked as "dangerous" by ankidroid app. This permission has been asked before. Would crash if
         // not granted, so checking
@@ -445,6 +457,10 @@ public class WearMessageListenerService extends WearableListenerService {
     @SuppressLint("Range,DirectSystemCurrentTimeMillisUsage")
     private void queryForDeckNames() {
 
+        if (!ankiDroidTrusted()) {
+            return;
+        }
+
         // This call requires com.ichi2.anki.permission.READ_WRITE_DATABASE to be granted by user as it is
         // marked as "dangerous" by ankidroid app. This permission has been asked before. Would crash if
         // not granted, so checking
@@ -507,6 +523,26 @@ public class WearMessageListenerService extends WearableListenerService {
                 sendDecksToWear(decksJSONObj);
             }
         }
+    }
+
+    /**
+     * Whether AnkiDroid's provider may be called: its authority must belong to com.ichi2.anki, and
+     * the app must be signed with AnkiDroid's release key. Otherwise another app that declares
+     * the authority while AnkiDroid is missing would receive the calls. Shows a toast when not.
+     */
+    private boolean ankiDroidTrusted() {
+        ProviderCheck check = new ProviderCheck(new AndroidInstalledApps(this), AndroidInstalledApps.build(this));
+        ProviderCheck.Trust trust = check.check(ANKIDROID_PACKAGE, FlashCardsContract.AUTHORITY,
+                ProviderCheck.ANKIDROID_KEYS);
+        if (trust == ProviderCheck.Trust.TRUSTED) {
+            return true;
+        }
+
+        int message = trust == ProviderCheck.Trust.NOT_INSTALLED
+                ? R.string.wearservice_ankidroid_missing_toast
+                : R.string.wearservice_ankidroid_unverified_toast;
+        uiHandler.post(() -> Toast.makeText(getBaseContext(), message, Toast.LENGTH_SHORT).show());
+        return false;
     }
 
     private void sendDecksToWear(JSONObject decks) {
