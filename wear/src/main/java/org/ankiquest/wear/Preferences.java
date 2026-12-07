@@ -35,18 +35,18 @@ class Preferences {
 
     public Preferences(WearMainActivity wearMainActivity) {
         this.wearMainActivity = wearMainActivity;
-        CARD_FONT_SIZE = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.font_size_key);
-        CARD_MAX_FONT_SIZE = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.max_font_size_key);
-        CARD_EXTRA_PADDING = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.extra_padding_key);
-        DOUBLE_TAP = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.double_tap_key);
-        FLIP_ANIMATION = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.card_flip_animation_key);
+        CARD_FONT_SIZE = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.font_size_key);
+        CARD_MAX_FONT_SIZE = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.max_font_size_key);
+        CARD_EXTRA_PADDING = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.extra_padding_key);
+        DOUBLE_TAP = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.double_tap_key);
+        FLIP_ANIMATION = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.card_flip_animation_key);
         SELECTED_DECK = wearMainActivity.getResources().getString(R.string.selected_deck);
-        SCREEN_TIMEOUT = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.screen_timeout);
-        PLAY_SOUNDS = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.play_sounds);
-        ASK_BEFORE_FIRST_SOUND = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.ask_before_first_sound);
-        DAY_MODE = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.day_mode);
-        ALTERNATIVE_CARD_MODE = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.alt_card_mode);
-        AMBIENT_MODE = wearMainActivity.getResources().getString(com.yannik.sharedvalues.R.string.ambient_mode_key);
+        SCREEN_TIMEOUT = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.screen_timeout);
+        PLAY_SOUNDS = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.play_sounds);
+        ASK_BEFORE_FIRST_SOUND = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.ask_before_first_sound);
+        DAY_MODE = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.day_mode);
+        ALTERNATIVE_CARD_MODE = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.alt_card_mode);
+        AMBIENT_MODE = wearMainActivity.getResources().getString(org.ankiquest.wear.sharedvalues.R.string.ambient_mode_key);
     }
 
     public float getCardFontSize() {

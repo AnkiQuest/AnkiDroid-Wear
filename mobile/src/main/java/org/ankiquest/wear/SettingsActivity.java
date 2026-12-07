@@ -408,10 +408,10 @@ public class SettingsActivity extends AppCompatActivity {
 
             addPreferencesFromResource(R.xml.activity_settings);
 
-            NumberPickerPreference fontSizeNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.font_size_key));
-            NumberPickerPreference maxFontSizeNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.max_font_size_key));
-            NumberPickerPreference extraPaddingNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.extra_padding_key));
-            NumberPickerPreference screenTimeoutNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.screen_timeout));
+            NumberPickerPreference fontSizeNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.font_size_key));
+            NumberPickerPreference maxFontSizeNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.max_font_size_key));
+            NumberPickerPreference extraPaddingNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.extra_padding_key));
+            NumberPickerPreference screenTimeoutNumberPicker = (NumberPickerPreference) this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.screen_timeout));
             SharedPreferences sharedPref = getActivity().getPreferences(Context.MODE_PRIVATE);
 
             Preference mediaLocationDir = this.findPreference(getResources().getString(R.string.media_folder_location));
@@ -452,12 +452,12 @@ public class SettingsActivity extends AppCompatActivity {
             maxFontSizeNumberPicker.setOnPreferenceChangeListener(listener);
             extraPaddingNumberPicker.setOnPreferenceChangeListener(listener);
             screenTimeoutNumberPicker.setOnPreferenceChangeListener(listener);
-            this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.card_flip_animation_key)).setOnPreferenceChangeListener(listener);
-            this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.double_tap_key)).setOnPreferenceChangeListener(listener);
-            this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.play_sounds)).setOnPreferenceChangeListener(listener);
-            this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.ask_before_first_sound)).setOnPreferenceChangeListener(listener);
-            this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.day_mode)).setOnPreferenceChangeListener(listener);
-            this.findPreference(getResources().getString(com.yannik.sharedvalues.R.string.ambient_mode_key))
+            this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.card_flip_animation_key)).setOnPreferenceChangeListener(listener);
+            this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.double_tap_key)).setOnPreferenceChangeListener(listener);
+            this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.play_sounds)).setOnPreferenceChangeListener(listener);
+            this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.ask_before_first_sound)).setOnPreferenceChangeListener(listener);
+            this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.day_mode)).setOnPreferenceChangeListener(listener);
+            this.findPreference(getResources().getString(org.ankiquest.wear.sharedvalues.R.string.ambient_mode_key))
                     .setOnPreferenceChangeListener(listener);
             mediaLocationDir.setOnPreferenceChangeListener(listener);
 
