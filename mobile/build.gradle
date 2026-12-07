@@ -82,7 +82,6 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    wearApp project(':wear')
     implementation project (':sharedvalues')
     implementation 'androidx.appcompat:appcompat:1.7.1'
     // Using a subset of play services, as suggested by google/Lint
