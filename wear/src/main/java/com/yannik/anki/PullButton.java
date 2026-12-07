@@ -71,20 +71,15 @@ public class PullButton extends RelativeLayout {
 
         for (int i = 0; i < N; ++i) {
             int attr = a.getIndex(i);
-            switch (attr) {
-                case R.styleable.PullButton_icon:
-                    imageResId = a.getResourceId(attr, R.drawable.close_button);
-                    break;
-                case R.styleable.PullButton_text:
-                    String text = a.getString(attr);
-                    textView.setText(text);
-                    break;
-                case R.styleable.PullButton_upsideDown:
-                    upsideDown = a.getBoolean(attr, false);
-                    break;
-                case R.styleable.PullButton_ease_text:
-                    easeTextView.setText(a.getString(attr));
-                    break;
+            // R fields aren't constants since AGP 8, so no switch
+            if (attr == R.styleable.PullButton_icon) {
+                imageResId = a.getResourceId(attr, R.drawable.close_button);
+            } else if (attr == R.styleable.PullButton_text) {
+                textView.setText(a.getString(attr));
+            } else if (attr == R.styleable.PullButton_upsideDown) {
+                upsideDown = a.getBoolean(attr, false);
+            } else if (attr == R.styleable.PullButton_ease_text) {
+                easeTextView.setText(a.getString(attr));
             }
         }
         a.recycle();
