@@ -39,16 +39,13 @@ public class NumberPickerPreference extends DialogPreference {
         final int N = a.getIndexCount();
         for (int i = 0; i < N; ++i) {
             int attr = a.getIndex(i);
-            switch (attr) {
-                case R.styleable.NumberPickerPreference_minValue:
-                    min = a.getInt(attr, 0);
-                    break;
-                case R.styleable.NumberPickerPreference_maxValue:
-                    max = a.getInt(attr, 100);
-                    break;
-                case R.styleable.NumberPickerPreference_summaryPostFix:
-                    summaryPostFix = a.getString(attr);
-                    break;
+            // R fields aren't constants since AGP 8, so no switch
+            if (attr == R.styleable.NumberPickerPreference_minValue) {
+                min = a.getInt(attr, 0);
+            } else if (attr == R.styleable.NumberPickerPreference_maxValue) {
+                max = a.getInt(attr, 100);
+            } else if (attr == R.styleable.NumberPickerPreference_summaryPostFix) {
+                summaryPostFix = a.getString(attr);
             }
         }
         a.recycle();
