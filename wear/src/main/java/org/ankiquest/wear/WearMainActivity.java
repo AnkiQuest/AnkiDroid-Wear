@@ -1,4 +1,4 @@
-package com.yannik.anki;
+package org.ankiquest.wear;
 
 import android.app.Fragment;
 import android.app.FragmentManager;
@@ -36,7 +36,7 @@ import com.google.android.gms.wearable.MessageApi;
 import com.google.android.gms.wearable.Node;
 import com.google.android.gms.wearable.NodeApi;
 import com.google.android.gms.wearable.Wearable;
-import com.yannik.sharedvalues.CommonIdentifiers;
+import org.ankiquest.wear.sharedvalues.CommonIdentifiers;
 
 import org.json.JSONException;
 import org.json.JSONObject;

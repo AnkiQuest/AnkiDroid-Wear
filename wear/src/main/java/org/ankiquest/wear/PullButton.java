@@ -1,4 +1,4 @@
-package com.yannik.anki;
+package org.ankiquest.wear;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;

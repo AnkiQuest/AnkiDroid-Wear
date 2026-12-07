@@ -1,4 +1,4 @@
-package com.yannik.anki;
+package org.ankiquest.wear;
 
 import static android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION;
 

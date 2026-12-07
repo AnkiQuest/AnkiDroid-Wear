@@ -1,4 +1,4 @@
-package com.yannik.anki;
+package org.ankiquest.wear;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -38,7 +38,7 @@ import com.google.android.gms.wearable.Wearable;
 import com.google.android.gms.wearable.WearableListenerService;
 import com.google.android.gms.wearable.WearableStatusCodes;
 import com.ichi2.anki.FlashCardsContract;
-import com.yannik.sharedvalues.CommonIdentifiers;
+import org.ankiquest.wear.sharedvalues.CommonIdentifiers;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -51,9 +51,9 @@ import java.util.Map;
 
 import timber.log.Timber;
 
-import static com.yannik.anki.SettingsActivity.COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE;
-import static com.yannik.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_COUNT;
-import static com.yannik.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_ID;
+import static org.ankiquest.wear.SettingsActivity.COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE;
+import static org.ankiquest.wear.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_COUNT;
+import static org.ankiquest.wear.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_ID;
 
 
 /**

@@ -15,7 +15,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name="com.yannik.anki.SettingsActivity"
+            android:name="org.ankiquest.wear.SettingsActivity"
             android:label="@string/app_name"
             android:exported="true">
             <intent-filter>
@@ -27,7 +27,7 @@
         </activity>
 
         <!-- Service to listen for incoming messages from a connected Android Wear device -->
-        <service android:name="com.yannik.anki.WearMessageListenerService"
+        <service android:name="org.ankiquest.wear.WearMessageListenerService"
             android:exported="true">
             <intent-filter>
                 <!--<action android:name="com.google.android.gms.wearable.BIND_LISTENER" />-->

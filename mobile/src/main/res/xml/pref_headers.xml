@@ -2,14 +2,14 @@
 
     <!-- These settings headers are only used on tablets. -->
 
-    <!--<header android:fragment="com.yannik.anki.SettingsActivity$GeneralPreferenceFragment"-->
+    <!--<header android:fragment="org.ankiquest.wear.SettingsActivity$GeneralPreferenceFragment"-->
     <!--android:title="@string/pref_header_general" />-->
 
     <!--<header-->
-    <!--android:fragment="com.yannik.anki.SettingsActivity$NotificationPreferenceFragment"-->
+    <!--android:fragment="org.ankiquest.wear.SettingsActivity$NotificationPreferenceFragment"-->
     <!--android:title="@string/pref_header_notifications" />-->
 
-    <!--<header android:fragment="com.yannik.anki.SettingsActivity$DataSyncPreferenceFragment"-->
+    <!--<header android:fragment="org.ankiquest.wear.SettingsActivity$DataSyncPreferenceFragment"-->
     <!--android:title="@string/pref_header_data_sync" />-->
 
 </preference-headers>

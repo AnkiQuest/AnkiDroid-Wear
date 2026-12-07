@@ -1,4 +1,4 @@
-package com.yannik.anki;
+package org.ankiquest.wear;
 
 import android.app.Activity;
 import android.app.Fragment;
@@ -18,7 +18,7 @@ import android.widget.BaseAdapter;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.yannik.sharedvalues.CommonIdentifiers;
+import org.ankiquest.wear.sharedvalues.CommonIdentifiers;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -29,8 +29,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static com.yannik.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_COUNT;
-import static com.yannik.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_ID;
+import static org.ankiquest.wear.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_COUNT;
+import static org.ankiquest.wear.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_ID;
 
 /**
  * A fragment representing a list of Items.
