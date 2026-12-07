@@ -1,3 +1,13 @@
+# AnkiQuest/AnkiDroid-Wear
+
+AnkiQuest's fork of [wlky/AnkiDroid-Wear](https://github.com/wlky/AnkiDroid-Wear);
+everything below is upstream's README. The fork installs as `org.ankiquest.wear`,
+beside upstream's app, and also reads cards from
+[AnkiQuest](https://github.com/AnkiQuest/AnkiQuest-Android), an AnkiDroid fork:
+pick it under "Flashcard app" in the phone app's settings. Nightly builds of the
+phone app are on [Releases](https://github.com/AnkiQuest/AnkiDroid-Wear/releases).
+AnkiQuest's additions are GPL-2.0-or-later; [NOTICE](NOTICE) lists them.
+
 # AnkiWear
 brings Anki to your wrist! 
 <br/>

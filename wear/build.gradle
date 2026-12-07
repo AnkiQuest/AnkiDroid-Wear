@@ -1,27 +1,34 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 
 android {
-    compileSdkVersion 32
+    namespace = 'org.ankiquest.wear'
+    compileSdk = 36
 
     defaultConfig {
-        applicationId "com.yannik.wear.anki"
-        minSdkVersion 25
-        targetSdkVersion 32
-        versionCode 20000103
-        versionName "2.0alpha3"
+        applicationId = "org.ankiquest.wear"
+        minSdk = 25
+        targetSdk = 32
+        versionCode = 20000103
+        versionName = "2.0alpha3"
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    lintOptions {
-        disable 'MissingTranslation'
-        abortOnError false
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    lint {
+        disable += 'MissingTranslation'
+        abortOnError = false
         // If true, only report errors.
-        ignoreWarnings true
+        ignoreWarnings = true
     }
 }
 
@@ -31,7 +38,7 @@ dependencies {
     implementation 'com.google.android.support:wearable:2.9.0'
     compileOnly 'com.google.android.wearable:wearable:2.9.0'
     implementation 'com.google.android.gms:play-services-wearable:17.1.0'
-    implementation 'com.android.support:support-v4:32.0.0'
-    implementation 'androidx.appcompat:appcompat:1.4.2'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
 
 }

@@ -1,0 +1,55 @@
+AnkiQuest changes
+=================
+
+This repository is AnkiQuest's fork of wlky/AnkiDroid-Wear, licensed
+under the GNU General Public License, version 2 (see LICENSE). LICENSE
+has no "or any later version" statement and upstream's files carry no
+licence headers, so upstream's code is GPL-2.0-only.
+
+AnkiQuest's additions are licensed under the GNU General Public
+License, version 2 or (at your option) any later version
+(GPL-2.0-or-later): https://www.gnu.org/licenses/old-licenses/gpl-2.0.html.
+They are not AGPL-3.0-or-later, as in other AnkiQuest repositories:
+GPL-2.0-only code can't be combined with code under the AGPL or the
+GPL version 3. GPL-2.0-or-later can, so the combined apps are
+distributed under GPL-2.0.
+
+Files added by AnkiQuest (source files carry
+`SPDX-License-Identifier: GPL-2.0-or-later`):
+
+- .github/dependabot.yml
+- .github/workflows/ankiquest-ci.yml
+- .github/workflows/ankiquest-zizmor.yml
+- .github/workflows/nightly.yml
+- .github/zizmor.yml
+- flake.lock
+- flake.nix
+- mobile/src/main/java/org/ankiquest/wear/anki/ (every file)
+- mobile/src/test/java/org/ankiquest/wear/ (every file)
+- NOTICE
+
+Upstream files with AnkiQuest changes. The changes are
+GPL-2.0-or-later; the rest of each file keeps upstream's licence.
+`git log` shows which lines are ours:
+
+- README.md
+- build.gradle
+- gradle.properties
+- mobile/build.gradle
+- mobile/src/main/AndroidManifest.xml
+- mobile/src/main/java/org/ankiquest/wear/SettingsActivity.java
+- mobile/src/main/java/org/ankiquest/wear/WearMessageListenerService.java
+- mobile/src/main/res/values/strings.xml
+- mobile/src/main/res/xml/activity_settings.xml
+- settings.gradle
+- sharedvalues/build.gradle
+- sharedvalues/src/main/AndroidManifest.xml
+- wear/build.gradle
+- wear/src/main/AndroidManifest.xml
+
+The package rename from com.yannik to org.ankiquest.wear moved every
+upstream Java file and touched its package line and imports; those files
+keep upstream's licence.
+
+The Gradle wrapper files (`gradlew`, `gradlew.bat`, `gradle/wrapper/`)
+are Gradle's, under the Apache License 2.0, updated by Dependabot.

@@ -83,7 +83,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
 
-    <com.yannik.anki.PullButton
+    <org.ankiquest.wear.PullButton
         android:id="@+id/easyButton"
         android:layout_width="80dp"
         android:layout_height="wrap_content"
@@ -95,9 +95,9 @@
         app:upsideDown="false"
         tools:visibility="visible">
 
-    </com.yannik.anki.PullButton>
+    </org.ankiquest.wear.PullButton>
 
-    <com.yannik.anki.PullButton
+    <org.ankiquest.wear.PullButton
         android:id="@+id/midButton"
         android:layout_width="80dp"
         android:layout_height="wrap_content"
@@ -109,7 +109,7 @@
         app:upsideDown="false"
         tools:visibility="visible" />
 
-    <com.yannik.anki.PullButton
+    <org.ankiquest.wear.PullButton
         android:id="@+id/hardButton"
         android:layout_width="80dp"
         android:layout_height="wrap_content"
@@ -121,9 +121,9 @@
         app:upsideDown="true"
         tools:visibility="visible">
 
-    </com.yannik.anki.PullButton>
+    </org.ankiquest.wear.PullButton>
 
-    <com.yannik.anki.PullButton
+    <org.ankiquest.wear.PullButton
         android:id="@+id/failedButton"
         android:layout_width="80dp"
         android:layout_height="wrap_content"
