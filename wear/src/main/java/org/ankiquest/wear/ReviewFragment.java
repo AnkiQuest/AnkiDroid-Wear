@@ -1,4 +1,4 @@
-package com.yannik.anki;
+package org.ankiquest.wear;
 
 import android.animation.Animator;
 import android.annotation.SuppressLint;
@@ -49,7 +49,7 @@ import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.yannik.sharedvalues.CommonIdentifiers;
+import org.ankiquest.wear.sharedvalues.CommonIdentifiers;
 
 import org.json.JSONArray;
 import org.json.JSONException;

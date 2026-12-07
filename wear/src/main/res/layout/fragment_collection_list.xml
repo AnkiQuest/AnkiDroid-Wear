@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/round_rect_day"
-        tools:context="com.yannik.anki.CollectionFragment">
+        tools:context="org.ankiquest.wear.CollectionFragment">
 
 
         <ListView

@@ -1,4 +1,4 @@
-package com.yannik.sharedvalues;
+package org.ankiquest.wear.sharedvalues;
 
 /**
  * @author Created by Yannik on 29.04.2015.

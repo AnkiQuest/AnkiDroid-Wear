@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = 'com.yannik.anki'
+    namespace = 'org.ankiquest.wear'
     compileSdk = 36
     //
 //    defaultConfig {
@@ -60,7 +60,7 @@ android {
         defaultConfig {
             versionCode = version_Code
             versionName = "${versionMajor}.${versionMinor}.alpha${versionBuild}"
-            applicationId = "com.yannik.wear.anki"
+            applicationId = "org.ankiquest.wear"
             minSdk = 25
             targetSdk = 32
         }
@@ -94,4 +94,6 @@ dependencies {
     // Available on JitPack
     implementation 'com.github.ankidroid:Anki-Android:api-v1.1.0'
     implementation 'androidx.multidex:multidex:2.0.1'
+
+    testImplementation 'junit:junit:4.13.2'
 }

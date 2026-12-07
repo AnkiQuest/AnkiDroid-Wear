@@ -1,4 +1,4 @@
-package com.yannik.anki;
+package org.ankiquest.wear;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -38,7 +38,10 @@ import com.google.android.gms.wearable.Wearable;
 import com.google.android.gms.wearable.WearableListenerService;
 import com.google.android.gms.wearable.WearableStatusCodes;
 import com.ichi2.anki.FlashCardsContract;
-import com.yannik.sharedvalues.CommonIdentifiers;
+import org.ankiquest.wear.anki.FlashcardApp;
+import org.ankiquest.wear.anki.FlashcardAppState;
+import org.ankiquest.wear.anki.FlashcardApps;
+import org.ankiquest.wear.sharedvalues.CommonIdentifiers;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -51,9 +54,8 @@ import java.util.Map;
 
 import timber.log.Timber;
 
-import static com.yannik.anki.SettingsActivity.COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE;
-import static com.yannik.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_COUNT;
-import static com.yannik.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_ID;
+import static org.ankiquest.wear.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_COUNT;
+import static org.ankiquest.wear.sharedvalues.CommonIdentifiers.P2W_COLLECTION_LIST_DECK_ID;
 
 
 /**
@@ -67,6 +69,7 @@ public class WearMessageListenerService extends WearableListenerService {
             FlashCardsContract.Card.ANSWER_PURE,
             FlashCardsContract.Card.QUESTION_SIMPLE};
     private static final Uri DUE_CARD_REVIEW_INFO_URI = FlashCardsContract.ReviewInfo.CONTENT_URI;
+    // AnkiQuest: every provider call goes to the flashcard app FlashcardApps resolves.
     //private static final Uri REQUEST_DECKS_URI = Uri.withAppendedPath(FlashCardsContract.AUTHORITY_URI, "decks");
     static Handler soundThreadHandler = new Handler();
     static MediaPlayer soundMediaPlayer;
@@ -150,9 +153,14 @@ public class WearMessageListenerService extends WearableListenerService {
             long deckId = Long.parseLong(new String(messageEvent.getData()));
             Log.v(TAG, "Message received on phone is: " + deckId);
 
+            FlashcardApp app = flashcardApp();
+            if (app == null) {
+                return;
+            }
+
             ContentResolver cr = getContentResolver();
 
-            Uri selectDeckUri = FlashCardsContract.Deck.CONTENT_SELECTED_URI;
+            Uri selectDeckUri = FlashcardApps.uri(app, FlashCardsContract.Deck.CONTENT_SELECTED_URI);
             ContentValues values = new ContentValues();
             values.put(FlashCardsContract.Deck.DECK_ID, deckId);
             cr.update(selectDeckUri, values, null, null);
@@ -160,7 +168,7 @@ public class WearMessageListenerService extends WearableListenerService {
 
             //----------------------------------------------------------------------------
 
-            Uri deckUri = Uri.withAppendedPath(FlashCardsContract.Deck.CONTENT_ALL_URI, Long.toString(deckId));
+            Uri deckUri = Uri.withAppendedPath(FlashcardApps.uri(app, FlashCardsContract.Deck.CONTENT_ALL_URI), Long.toString(deckId));
             Cursor decksCursor = getContentResolver().query(deckUri, null, null, null, null);
 
             if (decksCursor == null || !decksCursor.moveToFirst()) {
@@ -194,13 +202,18 @@ public class WearMessageListenerService extends WearableListenerService {
 
         } else if (messageEvent.getPath().equals(CommonIdentifiers.W2P_RESPOND_CARD_EASE)) {
 
+            FlashcardApp app = flashcardApp();
+            if (app == null) {
+                return;
+            }
+
             JSONObject json;
             try {
                 json = new JSONObject(new String(messageEvent.getData()));
                 int ease = json.getInt("ease");
                 long timeTaken = System.currentTimeMillis() - cardStartTime;
                 ContentResolver cr = getContentResolver();
-                Uri reviewInfoUri = FlashCardsContract.ReviewInfo.CONTENT_URI;
+                Uri reviewInfoUri = FlashcardApps.uri(app, FlashCardsContract.ReviewInfo.CONTENT_URI);
                 ContentValues values = new ContentValues();
                 values.put(FlashCardsContract.ReviewInfo.NOTE_ID, json.getLong("note_id"));
                 values.put(FlashCardsContract.ReviewInfo.CARD_ORD, json.getInt("card_ord"));
@@ -341,11 +354,16 @@ public class WearMessageListenerService extends WearableListenerService {
             deckArguments[1] = "" + deckID;
         }
 
-        // This call requires com.ichi2.anki.permission.READ_WRITE_DATABASE to be granted by user as it is
+        FlashcardApp app = flashcardApp();
+        if (app == null) {
+            return;
+        }
+
+        // This call requires the app's READ_WRITE_DATABASE permission to be granted by user as it is
         // marked as "dangerous" by ankidroid app. This permission has been asked before. Would crash if
         // not granted, so checking
         if (ContextCompat.checkSelfPermission(this,
-                COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE)
+                app.permission)
                 != PackageManager.PERMISSION_GRANTED) {
             uiHandler.post(() -> Toast.makeText(getBaseContext(),
                     R.string.wearservice_permissionnotgranted_toast,
@@ -354,7 +372,7 @@ public class WearMessageListenerService extends WearableListenerService {
             // permission has been granted, normal case
 
             Cursor reviewInfoCursor =
-                    getContentResolver().query(DUE_CARD_REVIEW_INFO_URI, null, deckSelector, deckArguments, null);
+                    getContentResolver().query(FlashcardApps.uri(app, DUE_CARD_REVIEW_INFO_URI), null, deckSelector, deckArguments, null);
 
             if (reviewInfoCursor == null || !reviewInfoCursor.moveToFirst()) {
                 Log.d(TAG, "query for due card info returned no result");
@@ -394,7 +412,7 @@ public class WearMessageListenerService extends WearableListenerService {
                 if (cardQueue.size() >= 1) {
 
                     for (CardInfo card : cardQueue) {
-                        Uri noteUri = Uri.withAppendedPath(FlashCardsContract.Note.CONTENT_URI, Long.toString(card.noteID));
+                        Uri noteUri = Uri.withAppendedPath(FlashcardApps.uri(app, FlashCardsContract.Note.CONTENT_URI), Long.toString(card.noteID));
                         Uri cardsUri = Uri.withAppendedPath(noteUri, "cards");
                         Uri specificCardUri = Uri.withAppendedPath(cardsUri, Integer.toString(card.cardOrd));
                         final Cursor specificCardCursor = getContentResolver().query(specificCardUri,
@@ -445,11 +463,16 @@ public class WearMessageListenerService extends WearableListenerService {
     @SuppressLint("Range,DirectSystemCurrentTimeMillisUsage")
     private void queryForDeckNames() {
 
-        // This call requires com.ichi2.anki.permission.READ_WRITE_DATABASE to be granted by user as it is
+        FlashcardApp app = flashcardApp();
+        if (app == null) {
+            return;
+        }
+
+        // This call requires the app's READ_WRITE_DATABASE permission to be granted by user as it is
         // marked as "dangerous" by ankidroid app. This permission has been asked before. Would crash if
         // not granted, so checking
         if (ContextCompat.checkSelfPermission(this,
-                COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE)
+                app.permission)
                 != PackageManager.PERMISSION_GRANTED) {
             uiHandler.post(() -> Toast.makeText(getBaseContext(),
                     R.string.wearservice_permissionnotgranted_toast,
@@ -458,7 +481,7 @@ public class WearMessageListenerService extends WearableListenerService {
             // permission has been granted, normal case
 
             Cursor decksCursor =
-                    getContentResolver().query(FlashCardsContract.Deck.CONTENT_ALL_URI,
+                    getContentResolver().query(FlashcardApps.uri(app, FlashCardsContract.Deck.CONTENT_ALL_URI),
                             FlashCardsContract.Deck.DEFAULT_PROJECTION, null, null, null);
 
             if (decksCursor == null) {
@@ -507,6 +530,22 @@ public class WearMessageListenerService extends WearableListenerService {
                 sendDecksToWear(decksJSONObj);
             }
         }
+    }
+
+    /**
+     * The flashcard app to call, after its package and signing key are checked; null, with a toast
+     * asking the user to open AnkiWear, when there is none yet.
+     */
+    private FlashcardApp flashcardApp() {
+        FlashcardAppState state = FlashcardApps.resolve(this);
+        if (state.kind == FlashcardAppState.Kind.READY) {
+            return state.app;
+        }
+
+        uiHandler.post(() -> Toast.makeText(getBaseContext(),
+                R.string.wearservice_no_flashcard_app_toast,
+                Toast.LENGTH_SHORT).show());
+        return null;
     }
 
     private void sendDecksToWear(JSONObject decks) {

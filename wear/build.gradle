@@ -4,11 +4,11 @@ plugins {
 
 
 android {
-    namespace = 'com.yannik.anki'
+    namespace = 'org.ankiquest.wear'
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.yannik.wear.anki"
+        applicationId = "org.ankiquest.wear"
         minSdk = 25
         targetSdk = 32
         versionCode = 20000103
