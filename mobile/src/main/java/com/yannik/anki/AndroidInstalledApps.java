@@ -49,6 +49,16 @@ public class AndroidInstalledApps implements ProviderCheck.InstalledApps {
         return info.packageName;
     }
 
+    /** The app's name as the launcher shows it. */
+    public String label(FlashcardApp app) {
+        PackageManager pm = context.getPackageManager();
+        try {
+            return pm.getApplicationLabel(pm.getApplicationInfo(app.packageName, 0)).toString();
+        } catch (PackageManager.NameNotFoundException e) {
+            return app.packageName;
+        }
+    }
+
     /** Current signers; with key rotation, the whole lineage. */
     private Signature[] signatures(String packageName) throws PackageManager.NameNotFoundException {
         PackageManager pm = context.getPackageManager();

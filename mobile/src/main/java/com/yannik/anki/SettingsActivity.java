@@ -22,6 +22,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.preference.EditTextPreference;
+import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceFragment;
 
@@ -46,19 +47,14 @@ import android.view.animation.AnimationUtils;
 import android.widget.ImageView;
 import android.widget.Toast;
 
+
 import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.List;
 
 
 public class SettingsActivity extends AppCompatActivity {
-    /**
-     * Permission to read/write ankidroid cards, this is a permission with a permissionLevel= dangerous.
-     *
-     * @link https://github.com/ankidroid/Anki-Android/blob/master/AnkiDroid/src/main/AndroidManifest.xml
-     */
-    public static final String COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE =
-            "com.ichi2.anki.permission.READ_WRITE_DATABASE";
     private static final String TAG = "WearMessageListener";
     /**
      * Request code returned in param to callback when user has granted or refused read anki cards perm.
@@ -70,6 +66,7 @@ public class SettingsActivity extends AppCompatActivity {
     MessageReceiver messageReceiver;
     private boolean isRefreshing = false;
     public static Context Instance;
+    private SettingsFragment settingsFragment;
 
     private static void startRotation() {
         rotation.setRepeatCount(Animation.INFINITE);
@@ -85,30 +82,22 @@ public class SettingsActivity extends AppCompatActivity {
         actionBar.setDisplayHomeAsUpEnabled(true);
 
         // Display the fragment as the main content
+        settingsFragment = new SettingsFragment();
         getFragmentManager().beginTransaction()
-                .replace(android.R.id.content, new SettingsFragment())
+                .replace(android.R.id.content, settingsFragment)
                 .commit();
 
         IntentFilter messageFilter = new IntentFilter(Intent.ACTION_SEND);
         messageReceiver = new MessageReceiver();
         LocalBroadcastManager.getInstance(this).registerReceiver(messageReceiver, messageFilter);
         Instance = getApplicationContext();
-        // check for permissions to read AnkiDroid database
-        if (ContextCompat.checkSelfPermission(this, COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE) != PackageManager.PERMISSION_GRANTED ||
-                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
-            Log.v(TAG, "Asking user for dangerous permission : read anki database");
-
-            // We don't wonder whether or not we should ask user as application CAN NOT work without
-            // this permission and would consequently be completely useless.
-            // So we ask all the time till user finally agrees.
-
-            ActivityCompat.requestPermissions(this,
-                    new String[]{COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE, Manifest.permission.READ_EXTERNAL_STORAGE},
-                    MY_PERMISSIONS_REQUEST);
-
-            // See callback in #onRequestPermissionsResult()
-
+        // With AnkiDroid and AnkiQuest both installed, the user may have to pick one first.
+        FlashcardAppState state = FlashcardApps.resolve(this);
+        if (state.kind == FlashcardAppState.Kind.NEEDS_CHOICE) {
+            askForFlashcardApp(state.candidates);
+        } else {
+            requestFlashcardPermissions(state.app);
         }
         if(ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
             checkStorageManagerPermission();
@@ -118,6 +107,58 @@ public class SettingsActivity extends AppCompatActivity {
 
 
     }
+
+    /**
+     * Asks for the flashcard app's database permission and storage access, if not granted yet.
+     * With no flashcard app, only storage access.
+     */
+    private void requestFlashcardPermissions(FlashcardApp app) {
+        String database = app == null ? null : app.permission;
+        boolean databaseGranted = database == null
+                || ContextCompat.checkSelfPermission(this, database) == PackageManager.PERMISSION_GRANTED;
+        boolean storageGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
+                == PackageManager.PERMISSION_GRANTED;
+        if (databaseGranted && storageGranted) {
+            return;
+        }
+
+        Log.v(TAG, "Asking user for dangerous permission : read anki database");
+
+        // We don't wonder whether or not we should ask user as application CAN NOT work without
+        // this permission and would consequently be completely useless.
+        // So we ask all the time till user finally agrees.
+        String[] permissions = database == null
+                ? new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}
+                : new String[]{database, Manifest.permission.READ_EXTERNAL_STORAGE};
+        ActivityCompat.requestPermissions(this, permissions, MY_PERMISSIONS_REQUEST);
+
+        // See callback in #onRequestPermissionsResult()
+    }
+
+    /** Lets the user pick the flashcard app AnkiWear reads cards from. */
+    void askForFlashcardApp(List<FlashcardApp> candidates) {
+        AndroidInstalledApps installed = new AndroidInstalledApps(this);
+        String[] labels = new String[candidates.size()];
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = installed.label(candidates.get(i));
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.choose_flashcard_app__title)
+                .setItems(labels, (dialog, which) -> chooseFlashcardApp(candidates.get(which)))
+                .show();
+    }
+
+    /** Pins {@code app} and asks for its database permission. */
+    void chooseFlashcardApp(FlashcardApp app) {
+        if (!FlashcardApps.resolver(this).choose(app)) {
+            Toast.makeText(this, R.string.wearservice_no_flashcard_app_toast, Toast.LENGTH_LONG).show();
+            return;
+        }
+        settingsFragment.showFlashcardApp();
+        requestFlashcardPermissions(app);
+    }
+
     final static int APP_STORAGE_ACCESS_REQUEST_CODE = 501; // Any value
     @Override
     protected void onDestroy() {
@@ -178,37 +219,46 @@ public class SettingsActivity extends AppCompatActivity {
         for (int i = 0; i < permissions.length; i++) {
             String permission = permissions[i];
             int result = grantResults[i];
-            switch (permission) {
-                case COM_ICHI2_ANKI_PERMISSION_READ_WRITE_DATABASE: {
-                    // If request is cancelled, the result arrays are empty.
-                    if (result == PackageManager.PERMISSION_GRANTED) {
+            // The database permission is that of the chosen flashcard app. If/else instead of
+            // a switch, as the permission names are not constants; it also ends the fall-through from
+            // one case into the next.
+            if (isFlashcardAppPermission(permission)) {
+                // If request is cancelled, the result arrays are empty.
+                if (result == PackageManager.PERMISSION_GRANTED) {
 
-                        // permission was granted, yay!
-                        Log.v(TAG, "User granted dangerous permission : read AnkiDroid database");
-                    } else {
-                        // permission was NOT granted, explain user this is required!
-                        Log.w(TAG, "User DID NOT grant dangerous permission : read anki database");
-                        Toast.makeText(this,
-                                getString(R.string.settings_activity__permission_necessary),
-                                Toast.LENGTH_LONG).show();
-                    }
+                    // permission was granted, yay!
+                    Log.v(TAG, "User granted dangerous permission : read AnkiDroid database");
+                } else {
+                    // permission was NOT granted, explain user this is required!
+                    Log.w(TAG, "User DID NOT grant dangerous permission : read anki database");
+                    Toast.makeText(this,
+                            getString(R.string.settings_activity__permission_necessary),
+                            Toast.LENGTH_LONG).show();
                 }
-                case Manifest.permission.READ_EXTERNAL_STORAGE: {
-                    // If request is cancelled, the result arrays are empty.
-                    if (result == PackageManager.PERMISSION_GRANTED) {
+            } else if (permission.equals(Manifest.permission.READ_EXTERNAL_STORAGE)) {
+                // If request is cancelled, the result arrays are empty.
+                if (result == PackageManager.PERMISSION_GRANTED) {
 
-                        // permission was granted
-                        Log.v(TAG, "User granted permission : read external storage");
-                        checkStorageManagerPermission();
-                    } else {
-                        // permission was NOT granted, explain user this is required!
-                        Log.w(TAG, "User DID NOT grant permission : read external storage");
-                    }
+                    // permission was granted
+                    Log.v(TAG, "User granted permission : read external storage");
+                    checkStorageManagerPermission();
+                } else {
+                    // permission was NOT granted, explain user this is required!
+                    Log.w(TAG, "User DID NOT grant permission : read external storage");
                 }
-                default:
-                    Log.w(TAG, "UN-MANAGED request permission result code = " + requestCode);
+            } else {
+                Log.w(TAG, "UN-MANAGED request permission result code = " + requestCode);
             }
         }
+    }
+
+    private static boolean isFlashcardAppPermission(String permission) {
+        for (FlashcardApp app : FlashcardApp.values()) {
+            if (app.permission.equals(permission)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void checkStorageManagerPermission() {
@@ -385,6 +435,14 @@ public class SettingsActivity extends AppCompatActivity {
 //            }
             CardMedia.mediaFolder = sharedPref.getString(getString(R.string.saved_folder_route_key), null);
 
+            // The flashcard app, chosen here when more than one is installed.
+            ListPreference flashcardApp = (ListPreference) this.findPreference(getString(R.string.flashcard_app_key));
+            flashcardApp.setOnPreferenceChangeListener((preference, newValue) -> {
+                ((SettingsActivity) getActivity()).chooseFlashcardApp(FlashcardApp.valueOf((String) newValue));
+                return false;
+            });
+            showFlashcardApp();
+
             SendToWatchWhenPreferencesChangeListener listener = new SendToWatchWhenPreferencesChangeListener();
             fontSizeNumberPicker.setOnPreferenceChangeListener(listener);
             maxFontSizeNumberPicker.setOnPreferenceChangeListener(listener);
@@ -399,6 +457,27 @@ public class SettingsActivity extends AppCompatActivity {
                     .setOnPreferenceChangeListener(listener);
             mediaLocationDir.setOnPreferenceChangeListener(listener);
 
+        }
+
+        /** Lists the installed flashcard apps and marks the one in use. */
+        void showFlashcardApp() {
+            ListPreference preference = (ListPreference) findPreference(getString(R.string.flashcard_app_key));
+            if (preference == null) {
+                return;
+            }
+
+            FlashcardAppState state = FlashcardApps.resolve(getActivity());
+            AndroidInstalledApps installed = new AndroidInstalledApps(getActivity());
+            String[] labels = new String[state.candidates.size()];
+            String[] names = new String[state.candidates.size()];
+            for (int i = 0; i < labels.length; i++) {
+                labels[i] = installed.label(state.candidates.get(i));
+                names[i] = state.candidates.get(i).name();
+            }
+            preference.setEntries(labels);
+            preference.setEntryValues(names);
+            preference.setValue(state.app == null ? null : state.app.name());
+            preference.setEnabled(labels.length > 0);
         }
 
         class SendToWatchWhenPreferencesChangeListener implements Preference.OnPreferenceChangeListener {
