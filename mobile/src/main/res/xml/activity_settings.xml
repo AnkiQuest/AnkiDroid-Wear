@@ -5,6 +5,13 @@
     <PreferenceCategory
         android:title="@string/pref_review_category__title">
 
+        <!-- AnkiQuest: AnkiDroid or AnkiQuest; set by SettingsActivity, stored by PrefsPinStore. -->
+        <ListPreference
+            android:key="@string/flashcard_app_key"
+            android:persistent="false"
+            android:summary="%s"
+            android:title="@string/pref_flashcard_app__title" />
+
         <ListPreference
             android:defaultValue="1"
             android:entries="@array/SoundOptions"

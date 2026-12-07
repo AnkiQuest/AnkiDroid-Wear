@@ -17,6 +17,13 @@
         Please open AnkiWear settings.</string>
     <string name="menu_send">Send</string>
 
+    <!-- AnkiQuest: the flashcard app AnkiWear reads cards from -->
+    <string name="flashcard_app_key" translatable="false">flashcard_app</string>
+    <string name="pref_flashcard_app__title">Flashcard app</string>
+    <string name="choose_flashcard_app__title">Choose your flashcard app</string>
+    <string name="wearservice_no_flashcard_app_toast">Install AnkiDroid, or open AnkiWear settings to
+        choose your flashcard app.</string>
+
     <string name="pref_review_category__title">Review</string>
     <string name="pref_play_sounds__title">Sounds</string>
     <string name="pref_ask_before_play_sounds__title">Ask once before playing sounds</string>
