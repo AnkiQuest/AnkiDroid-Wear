@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Builds the phone app's debug APKs on every push to master, one per ABI and
+# a universal one, and publishes them as the "nightly" pre-release, replacing
+# the previous one. The newest builds are always at
+#   https://github.com/AnkiQuest/AnkiDroid-Wear/releases/download/nightly/AnkiQuest-Wear-nightly-<abi>.apk
+# for arm64-v8a, armeabi-v7a, x86_64, x86 and universal.
+# The watch app gets no nightly: android-release publishes one APK set per
+# release, and a second set would replace the first.
+# The job is AnkiQuest/Dev's shared android-release workflow.
+name: Nightly
+
+# A docs-only push changes no APK and builds nothing.
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - "**.md"
+      - "LICENSE*"
+      - "NOTICE"
+      - "Screenshots/**"
+      - ".github/ISSUE_TEMPLATE/**"
+  workflow_dispatch:
+
+# A newer push replaces a nightly that is still building.
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    uses: AnkiQuest/Dev/.github/workflows/android-release.yml@master
+    permissions:
+      contents: write # replaces the nightly release and its tag
+    with:
+      name: AnkiQuest-Wear
+      gradle-task: :mobile:assembleDebug
+      apk-dir: mobile/build/outputs/apk/debug
+      gradle-args: -PabiSplits=true
+    secrets:
+      DEBUG_KEYSTORE: ${{ secrets.NIGHTLY_DEBUG_KEYSTORE }}
