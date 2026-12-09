@@ -8,6 +8,10 @@ pick it under "Flashcard app" in the phone app's settings. Nightly builds of the
 phone app are on [Releases](https://github.com/AnkiQuest/AnkiDroid-Wear/releases).
 AnkiQuest's additions are GPL-2.0-or-later; [NOTICE](NOTICE) lists them.
 
+[![CI](https://github.com/AnkiQuest/AnkiDroid-Wear/actions/workflows/ankiquest-ci.yml/badge.svg?branch=master)](https://github.com/AnkiQuest/AnkiDroid-Wear/actions/workflows/ankiquest-ci.yml?query=branch%3Amaster)
+[![Nightly](https://github.com/AnkiQuest/AnkiDroid-Wear/actions/workflows/nightly.yml/badge.svg?branch=master)](https://github.com/AnkiQuest/AnkiDroid-Wear/actions/workflows/nightly.yml?query=branch%3Amaster)
+[![Nightly downloads](https://img.shields.io/github/downloads/AnkiQuest/AnkiDroid-Wear/nightly/total?label=nightly%20downloads)](https://github.com/AnkiQuest/AnkiDroid-Wear/releases/tag/nightly)
+
 # AnkiWear
 brings Anki to your wrist! 
 <br/>
@@ -46,7 +50,7 @@ The second method is to manually download and install the releases. You will hav
 
 ### Method 2 - Directly download the .apk files
 This app only works with the development version of the AnkiDroid app
-- Download and install the latest release of AnkiWear here: https://github.com/wlky/AnkiDroid-Wear/releases
+- Download and install the latest release of AnkiWear here: https://github.com/AnkiQuest/AnkiDroid-Wear/releases/tag/nightly
 - After a couple of seconds this should also automatically install the "Anki" app on your watch
 
 ### Donations
