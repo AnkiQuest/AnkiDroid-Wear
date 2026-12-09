@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Builds the phone app's debug APKs on every push to master, one per ABI and
+# Builds the phone app's release APKs on every push to master, one per ABI and
 # a universal one, and publishes them as the "nightly" pre-release, replacing
 # the previous one. The newest builds are always at
 #   https://github.com/AnkiQuest/AnkiDroid-Wear/releases/download/nightly/AnkiQuest-Wear-nightly-<abi>.apk
@@ -36,8 +36,14 @@ jobs:
       contents: write # replaces the nightly release and its tag
     with:
       name: AnkiQuest-Wear
-      gradle-task: :mobile:assembleDebug
-      apk-dir: mobile/build/outputs/apk/debug
+      gradle-task: :mobile:assembleRelease
+      apk-dir: mobile/build/outputs/apk/release
       gradle-args: -PabiSplits=true
+      # Release builds, signed with the companion apps' key, not a debug key.
+      build-type: release
+      signing: apksigner
+      key-alias: ankiquest-companions
+      cert-subject: CN=AnkiQuest Companions
     secrets:
-      DEBUG_KEYSTORE: ${{ secrets.NIGHTLY_DEBUG_KEYSTORE }}
+      SIGNING_KEYSTORE: ${{ secrets.COMPANION_RELEASE_KEYSTORE }}
+      SIGNING_KEY_PASSWORD: ${{ secrets.COMPANION_RELEASE_KEY_PASSWORD }}
