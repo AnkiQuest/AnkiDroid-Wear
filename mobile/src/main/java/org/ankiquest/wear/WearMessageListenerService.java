@@ -211,7 +211,9 @@ public class WearMessageListenerService extends WearableListenerService {
             try {
                 json = new JSONObject(new String(messageEvent.getData()));
                 int ease = json.getInt("ease");
-                long timeTaken = System.currentTimeMillis() - cardStartTime;
+                // Android may have restarted this process since it sent the card, so the watch measures.
+                long timeTaken = AnswerTime.millis(json.optLong(CommonIdentifiers.W2P_TIME_TAKEN, AnswerTime.UNKNOWN),
+                        cardStartTime, System.currentTimeMillis());
                 ContentResolver cr = getContentResolver();
                 Uri reviewInfoUri = FlashcardApps.uri(app, FlashCardsContract.ReviewInfo.CONTENT_URI);
                 ContentValues values = new ContentValues();
