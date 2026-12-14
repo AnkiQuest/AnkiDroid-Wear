@@ -25,6 +25,7 @@ Files added by AnkiQuest (source files carry
 - flake.lock
 - flake.nix
 - mobile/src/main/java/org/ankiquest/wear/anki/ (every file)
+- mobile/src/main/java/org/ankiquest/wear/AnswerTime.java
 - mobile/src/test/java/org/ankiquest/wear/ (every file)
 - NOTICE
 
@@ -44,8 +45,10 @@ GPL-2.0-or-later; the rest of each file keeps upstream's licence.
 - settings.gradle
 - sharedvalues/build.gradle
 - sharedvalues/src/main/AndroidManifest.xml
+- sharedvalues/src/main/java/org/ankiquest/wear/sharedvalues/CommonIdentifiers.java
 - wear/build.gradle
 - wear/src/main/AndroidManifest.xml
+- wear/src/main/java/org/ankiquest/wear/ReviewFragment.java
 
 The package rename from com.yannik to org.ankiquest.wear moved every
 upstream Java file and touched its package line and imports; those files

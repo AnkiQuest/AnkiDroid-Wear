@@ -14,6 +14,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.SystemClock;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -101,6 +102,7 @@ public class ReviewFragment extends Fragment implements WearMainActivity.JsonRec
     private boolean altCardMode;
     private long noteID;
     private int cardOrd;
+    private long cardShownAt;
     private int screenHeight;
     private RelativeLayout qaOverlay;
     private PullButton[] easeButtons;
@@ -594,6 +596,7 @@ public class ReviewFragment extends Fragment implements WearMainActivity.JsonRec
             json.put("ease", ease);
             json.put("note_id", noteID);
             json.put("card_ord", cardOrd);
+            json.put(CommonIdentifiers.W2P_TIME_TAKEN, SystemClock.elapsedRealtime() - cardShownAt);
             json.put("deck_id", settings.getSelectedDeck());
             WearMainActivity.fireMessage(CommonIdentifiers.W2P_RESPOND_CARD_EASE, json.toString());
             indicateLoading();
@@ -804,6 +807,7 @@ public class ReviewFragment extends Fragment implements WearMainActivity.JsonRec
                     numButtons = nextReviewTimes.length();
                     hideLoadingSpinner();
                     showQuestion();
+                    cardShownAt = SystemClock.elapsedRealtime();
 
                     setQA(true);
                 } catch (JSONException e) {

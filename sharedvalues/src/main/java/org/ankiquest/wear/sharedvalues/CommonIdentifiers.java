@@ -9,6 +9,8 @@ public class CommonIdentifiers {
     public static final String W2P_REQUEST_SETTINGS = "/com.ichi2.wear/request_settings";
     public static final String W2P_REQUEST_CARD = "/com.ichi2.wear/requestCard";
     public static final String W2P_RESPOND_CARD_EASE = "/com.ichi2.wear/cardEase";
+    /** JSON key for the milliseconds a card was on screen, in {@link #W2P_RESPOND_CARD_EASE}. */
+    public static final String W2P_TIME_TAKEN = "time_taken";
     public static final String W2P_PLAY_SOUNDS = "/com.ichi2.wear/playSounds";
     public static final String P2W_NO_MORE_CARDS = "/com.ichi2.wear/noMoreCards";
     public static final String W2P_REQUEST_DECKS = "/com.ichi2.wear/requestDecks";
